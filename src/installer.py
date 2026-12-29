@@ -146,6 +146,27 @@ def save(d):
     k.replace(JOURNAL,k.encoded(d),k.read(JOURNAL))
 
 
+def cursor_available():
+    if not shutil.which('plasma-apply-cursortheme'):
+        return False
+    # Plasma's cursor theme model uses libXcursor's search path. Ubuntu
+    # can ship a default limited to ~/.icons and system directories.
+    try:
+        import ctypes
+        query=ctypes.CDLL('libXcursor.so.1').XcursorLibraryPath
+        query.restype=ctypes.c_char_p
+        search=query()
+    except (ImportError, OSError, AttributeError):
+        return True  # Keep the existing behaviour on other implementations.
+    if search:
+        target=k.DATA/'icons'
+        if not any(Path(os.path.expanduser(d))==target
+                   for d in os.fsdecode(search).split(os.pathsep) if d):
+            print('Курсор сохранён: папка',target,'не входит в путь поиска Xcursor.')
+            return False
+    return True
+
+
 def preflight(machine,cfg):
     missing=machine.needs(cfg['profile'],cfg['widgets'])
     if missing:
@@ -178,7 +199,7 @@ def preflight(machine,cfg):
                 ('cpu/all/maximumTemperature','cpu/all/averageTemperature')) or not any(
                 re.fullmatch('gpu/gpu[0-9]+/temperature',key) for key in table):
             raise Stop('В KDE не нашлись температуры CPU и GPU. Повтори без --widgets.')
-    flags=dict(legacy=machine.legacy, cursor=bool(shutil.which('plasma-apply-cursortheme')),
+    flags=dict(legacy=machine.legacy, cursor=cursor_available(),
                settings=bool(shutil.which('systemsettings')))
     for name in {name for name,_ in plan(cfg,flags)}-{'Settings'}:
         kit(name)

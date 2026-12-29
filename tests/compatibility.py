@@ -86,6 +86,17 @@ class Compatibility(unittest.TestCase):
             with self.assertRaises(kfiles.Stop):
                 installer.validate(dict(installer.DEFAULT,**override))
 
+    def test_cursor_search(self):
+        with patch('shutil.which',return_value='/usr/bin/plasma-apply-cursortheme'), \
+             patch('ctypes.CDLL') as lib, patch.object(kfiles,'DATA',Path.home()/'.local/share'):
+            query=lib.return_value.XcursorLibraryPath
+            query.return_value=b'~/.icons:/usr/share/icons:/usr/share/pixmaps'
+            self.assertFalse(installer.cursor_available())
+            query.return_value=b'~/.local/share/icons:/usr/share/icons'
+            self.assertTrue(installer.cursor_available())
+            lib.side_effect=OSError()
+            self.assertTrue(installer.cursor_available())
+
     def test_old_profile_protected(self):
         with tempfile.TemporaryDirectory() as d,patch.object(kfiles,'STATE',Path(d)):
             self.assertFalse(installer.conflicts())

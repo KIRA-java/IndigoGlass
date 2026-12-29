@@ -47,12 +47,16 @@ python3 install.py install --profile glass --wallpaper --width 95 --widgets
 | Debian KDE, Kubuntu | apt · `qt-style-kvantum` and `qt-style-kvantum-themes`. Check Qt 6 support. Some releases use `qt6-style-` names |
 | openSUSE Tumbleweed KDE | `zypper install kvantum-qt6 kvantum-themes` (includes KvMojave) |
 
-| System and session | Version eligibility (no live desktop test) |
+| System and session | Version eligibility |
 |---|---|
 | Ubuntu Desktop with GNOME | Unsupported. Log into KDE Plasma with KWin |
 | Ubuntu / Kubuntu 22.04 and 24.04 with stock Plasma 5 | Unsupported |
 | Ubuntu / Kubuntu 26.04 with Plasma and KWin 6.6.4 | `portable` and `frost` with their dependencies |
 | Any distribution with Plasma and KWin 6.8.x on Wayland | Also eligible for `glass` and `--widgets` subject to the requirements above |
+
+**Ubuntu 26.04 test.** The `frost` installation succeeded in a live Plasma/KWin 6.6.4 Wayland session on Ubuntu Base with Kubuntu packages in QEMU. The nested session used QPainter software rendering. The Glass effect did not load without hardware OpenGL. Both the full `glass` profile and `--widgets` still require 6.8.x on Wayland.
+
+If Xcursor does not search the user's icon directory, the installer keeps the current cursor and continues.
 
 For `frost`, check `apt policy qt-style-kvantum qt-style-kvantum-themes dolphin` (Universe) and run `python3 install.py doctor`.
 
@@ -79,7 +83,7 @@ python3 dist/IndigoGlass.zip doctor
 python3 tests/run.py
 ```
 
-The ZIP runs directly with Python. Tests also require Node.js and a non-root Linux user. They simulate desktop commands and D-Bus in an isolated home, including installation, export and rollback for all three profiles. This beta has not had a live graphical session test on each target distro.
+The ZIP runs directly with Python. Tests also require Node.js and a non-root Linux user. They simulate desktop commands and D-Bus in an isolated home, including installation, export and rollback for all three profiles.
 
 ## License
 

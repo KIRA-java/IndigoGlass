@@ -53,12 +53,16 @@ python3 install.py install --profile glass --widgets --wallpaper --width 95
 | Kubuntu, Debian KDE | apt | `qt-style-kvantum` и `qt-style-kvantum-themes` с реализацией Qt 6. В отдельных выпусках названия начинаются на `qt6-style-` |
 | openSUSE Tumbleweed KDE | zypper | `zypper install kvantum-qt6 kvantum-themes` (включает KvMojave) |
 
-| Система и сеанс | Совместимость по версии (без проверки в живом сеансе) |
+| Система и сеанс | Совместимость по версии |
 |---|---|
 | Ubuntu Desktop с GNOME | Не поддерживается. Нужен сеанс KDE Plasma с KWin |
 | Ubuntu / Kubuntu 22.04 и 24.04 со штатной Plasma 5 | Не поддерживается |
 | Ubuntu / Kubuntu 26.04 с Plasma и KWin 6.6.4 | `portable` и `frost` при наличии зависимостей |
 | Любой дистрибутив с Plasma и KWin 6.8.x на Wayland | Возможны также `glass` и `--widgets` при выполнении условий выше |
+
+**Проверка Ubuntu 26.04.** В QEMU на Ubuntu Base с пакетами Kubuntu установка `frost` прошла в графическом сеансе Plasma/KWin 6.6.4 Wayland. Это был вложенный сеанс с программным рендерингом QPainter. Эффект Glass без аппаратного OpenGL не загрузился. Полный профиль `glass` и `--widgets` по-прежнему требуют 6.8.x на Wayland.
+
+Если Xcursor не ищет темы в пользовательской папке значков, установщик оставляет текущий курсор и продолжает установку.
 
 Для `frost` проверь `apt policy qt-style-kvantum qt-style-kvantum-themes dolphin` (Universe) и запусти `python3 install.py doctor`.
 
@@ -98,7 +102,7 @@ python3 dist/IndigoGlass.zip install --profile portable
 python3 tests/run.py
 ```
 
-Тесты подменяют команды KDE и D-Bus во временном домашнем каталоге. Они проверяют сборку, пути Qt, правила KWin, генерацию SVG, сценарии панели, установку трёх профилей, экспорт, откат и сбой в середине установки. Тесты не измеряют качество рендеринга, FPS и работу драйверов. Живая проверка на перечисленных дистрибутивах для этой беты пока не выполнена.
+Тесты подменяют команды KDE и D-Bus во временном домашнем каталоге. Они проверяют сборку, пути Qt, правила KWin, генерацию SVG, сценарии панели, установку трёх профилей, экспорт, откат и сбой в середине установки. Тесты не измеряют качество рендеринга, FPS и работу драйверов.
 
 ## Лицензия
 
