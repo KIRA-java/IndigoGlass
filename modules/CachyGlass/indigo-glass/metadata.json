@@ -1,0 +1,16 @@
+{
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "KIRA-java"
+      }
+    ],
+    "Id": "indigo-glass",
+    "Name": "Indigo Glass",
+    "Description": "Smoked blue glass and pearl highlights for Plasma 6",
+    "Version": "2.0",
+    "EnabledByDefault": true,
+    "License": "MIT"
+  },
+  "X-Plasma-API": "5.0"
+}
